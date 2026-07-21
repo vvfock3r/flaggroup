@@ -10,7 +10,7 @@ import (
 )
 
 // Version is the current release version.
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 // group defines a group of flags with a name.
 type group struct {
