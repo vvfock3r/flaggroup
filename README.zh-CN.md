@@ -37,8 +37,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/vvfock3r/flaggroup"
 	"github.com/spf13/cobra"
+	"github.com/vvfock3r/flaggroup"
 )
 
 var rootCmd = &cobra.Command{
@@ -144,9 +144,9 @@ Additional Flags:
 
 ## API
 
-**`Add(cmd *cobra.Command, title string, flags ...string) error`** / 
+**`Add(cmd *cobra.Command, groupName string, flags ...string) error`** / 
 
-**`MustAdd(cmd *cobra.Command, title string, flags ...string)`**
+**`MustAdd(cmd *cobra.Command, groupName string, flags ...string)`**
 
 `Add` 为命令添加一个 Flag 分组。同名分组会合并为一个，同一分组内重复的 Flag 会被跳过（幂等）。
 
