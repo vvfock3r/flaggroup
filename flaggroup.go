@@ -88,18 +88,34 @@ func formatGroups(cmd *cobra.Command) string {
 	}
 
 	// FlagUsages() output lines are in the same order as VisitAll traversal,
-	// so we can pair them by walking both in parallel — no text parsing needed.
+	// but a single flag may produce multiple lines if its usage contains newlines.
+	// Continuation lines are indented further than the flag line (aligned with
+	// the description text), so we use indent depth to distinguish them.
 	usageLines := strings.Split(strings.TrimRight(fs.FlagUsages(), "\n"), "\n")
 	flagUsageMap := make(map[string]string)
 	i := 0
+	// Determine the indent of flag-start lines from the first line.
+	flagIndent := 0
+	if len(usageLines) > 0 {
+		flagIndent = len(usageLines[0]) - len(strings.TrimLeft(usageLines[0], " \t"))
+	}
 	fs.VisitAll(func(f *pflag.Flag) {
 		if f.Hidden {
 			return
 		}
-		if i < len(usageLines) {
-			flagUsageMap[f.Name] = usageLines[i]
+		if i >= len(usageLines) {
+			return
+		}
+		start := i
+		i++
+		for i < len(usageLines) {
+			indent := len(usageLines[i]) - len(strings.TrimLeft(usageLines[i], " \t"))
+			if indent <= flagIndent {
+				break
+			}
 			i++
 		}
+		flagUsageMap[f.Name] = strings.Join(usageLines[start:i], "\n")
 	})
 
 	// Build output by group
