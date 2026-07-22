@@ -22,7 +22,7 @@ flaggroup 实现了 [cobra](https://github.com/spf13/cobra) 命令的分组 Flag
 ## 安装
 
 ```bash
-go get github.com/vvfock3r/flaggroup
+go get github.com/vvfock3r/cobra-flaggroup
 ```
 
 <br />
@@ -38,7 +38,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"github.com/vvfock3r/flaggroup"
+	"github.com/vvfock3r/cobra-flaggroup"
 )
 
 var rootCmd = &cobra.Command{

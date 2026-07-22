@@ -1,4 +1,4 @@
-module github.com/vvfock3r/flaggroup
+module github.com/vvfock3r/cobra-flaggroup
 
 go 1.26.3
 
