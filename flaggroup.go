@@ -9,9 +9,6 @@ import (
 	"github.com/spf13/pflag"
 )
 
-// Version is the current release version.
-const Version = "0.1.0"
-
 // group defines a group of flags with a name.
 type group struct {
 	Name  string
